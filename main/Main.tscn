@@ -1,0 +1,127 @@
+[gd_scene load_steps=3 format=3 uid="uid://bwdcpqgx8y2qb"]
+
+[ext_resource type="Script" uid="uid://cj4fmivay2lpr" path="res://main/Main.gd" id="1_3r2k4"]
+[ext_resource type="Script" uid="uid://bfbfy3vfcp5vh" path="res://graphics/backgrounds/Background2D5System.gd" id="2_wbnyf"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_3r2k4")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(800, 400)
+zoom = Vector2(1.5, 1.5)
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Background2D5System" type="Node" parent="World"]
+script = ExtResource("2_wbnyf")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="GameUI" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HealthBar" type="ProgressBar" parent="UI/GameUI"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -100.0
+offset_right = 220.0
+offset_bottom = -70.0
+grow_vertical = 0
+value = 100.0
+show_percentage = false
+
+[node name="HealthLabel" type="Label" parent="UI/GameUI"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -70.0
+offset_right = 120.0
+offset_bottom = -40.0
+grow_vertical = 0
+text = "100/100 HP"
+
+[node name="LevelLabel" type="Label" parent="UI/GameUI"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -40.0
+offset_right = 120.0
+offset_bottom = -10.0
+grow_vertical = 0
+text = "Level 1"
+
+[node name="Instructions" type="Label" parent="UI/GameUI"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -380.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 180.0
+grow_horizontal = 0
+text = "🎮 CONTROLES:
+WASD - Mover Player
+ENTER - Ganhar XP (+50)
+SPACE - Falar com NPCs
+💰 Colete itens dourados!
+
+🎨 BACKGROUNDS 2.5D:
+ESC+B - Testar Sistema
+ESC+M - Demo Biomas
+ESC+S - Estatísticas
+ESC+I - Bioma Atual"
+horizontal_alignment = 2
+
+[node name="Title" type="Label" parent="UI/GameUI"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -100.0
+offset_top = 20.0
+offset_right = 100.0
+offset_bottom = 50.0
+grow_horizontal = 2
+text = "RPG 32BIT"
+horizontal_alignment = 1
+
+[node name="MiniMap" type="Panel" parent="UI/GameUI"]
+modulate = Color(1, 1, 1, 0.8)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -220.0
+offset_top = -170.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="MiniMapLabel" type="Label" parent="UI/GameUI/MiniMap"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -50.0
+offset_top = 5.0
+offset_right = 50.0
+offset_bottom = 25.0
+grow_horizontal = 2
+text = "Mini Mapa"
+horizontal_alignment = 1

@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3 uid="uid://dx8xz2wqrf3yo"]
+
+[ext_resource type="Script" path="res://characters/player/Player.gd" id="1_h8m5p"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(24, 32)
+
+[node name="MainCharacter" type="CharacterBody2D"]
+script = ExtResource("1_h8m5p")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -16)
+texture_filter = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+[node name="InteractionArea" type="Area2D" parent="."]
+
+[node name="AreaCollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+shape = SubResource("RectangleShape2D_1")

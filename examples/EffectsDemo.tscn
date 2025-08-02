@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://buncubvrl3qvy"]
+
+[ext_resource type="Script" uid="uid://b5t4x2n8oy7gd" path="res://examples/EffectsDemo.gd" id="1_8k9x2"]
+
+[node name="EffectsDemo" type="Node2D"]
+script = ExtResource("1_8k9x2")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(512, 300)
